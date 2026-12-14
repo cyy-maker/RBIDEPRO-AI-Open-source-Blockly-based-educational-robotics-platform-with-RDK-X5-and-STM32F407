@@ -1,0 +1,106 @@
+:root { color-scheme: dark; font: 13px/1.45 "Microsoft YaHei", "Segoe UI", sans-serif; color: #d4e0e7; background: #12191f; }
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 760px; overflow: hidden; background: #12191f; color: #d4e0e7; }
+button, input, select { font: inherit; border: 1px solid #3e535f; border-radius: 3px; box-shadow: none; min-height: 28px; color: #d4e0e7; background: #23313b; padding: 4px 9px; }
+button { cursor: pointer; white-space: nowrap; }
+button:hover:not(:disabled) { background: #304650; border-color: #6da8b5; }
+button:disabled { opacity: .42; cursor: not-allowed; }
+button[aria-pressed="true"], button.primary { background: #275863; border-color: #6c9eab; color: #ebf5f7; }
+button:focus-visible, summary:focus-visible { outline: 2px solid #89c2cc; outline-offset: 2px; }
+input { min-width: 0; }
+h1, h2, h3, p { margin: 0; }
+h2, h3 { font-size: 13px; font-weight: 600; }
+p { margin: 7px 0; }
+pre { font: 12px/1.55 Consolas, monospace; color: #b6cbd4; background: #121a20; padding: 8px; margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; overflow: auto; }
+.app-shell { display: grid; grid-template-columns: 54px minmax(0, 1fr) 304px; grid-template-rows: 48px minmax(0, 1fr) 25px; width: 100%; height: 100dvh; min-height: 480px; padding: 0; gap: 0; max-width: none; }
+.app-shell.sidebar-collapsed { grid-template-columns: 54px minmax(0, 1fr) 0; }
+.topbar { grid-column: 1 / -1; padding: 7px 12px; display: flex; gap: 12px; flex-wrap: nowrap; align-items: center; background: #202a32; border-bottom: 1px solid #3a4a56; border-radius: 0; box-shadow: none; }
+.brand { letter-spacing: .8px; white-space: nowrap; font-size: 16px; margin-right: auto; }
+.brand span { color: #7faeba; font-size: 12px; }
+.mode-switch { display: flex; gap: 2px; }
+.status-pill { background: #25323b; border: 1px solid #394b57; border-radius: 3px; color: #afc0ca; padding: 3px 6px; font-size: 12px; white-space: nowrap; }
+.status-pill.online { color: #88bda3; }
+.left-nav { background: #1c252c; border-right: 1px solid #35434e; padding: 10px 4px; display: flex; flex-direction: column; gap: 9px; }
+.left-nav button { font-size: 12px; padding: 9px 3px; border-color: transparent; }
+.nav-bottom { margin-top: auto; color: #718996; text-align: center; font-size: 10px; }
+.workbench { min-width: 0; min-height: 0; padding: 8px; display: flex; flex-direction: column; gap: 7px; overflow: hidden; }
+.project-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; flex: 0 0 auto; }
+.project-toolbar label { display: flex; gap: 5px; align-items: center; }
+.project-toolbar input { width: 170px; }
+.workspace-grid { display: grid; grid-template-columns: minmax(300px, 1.15fr) minmax(260px, 1fr); gap: 7px; flex: 1; min-height: 0; min-width: 0; }
+.panel { border: 1px solid #354752; border-radius: 3px; box-shadow: none; background: #1c262e; padding: 0; min-width: 0; overflow: hidden; }
+.section-heading { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 5px; padding: 7px 9px; border-bottom: 1px solid #364752; background: #25313b; min-height: 39px; }
+.section-heading h2 { color: #8cb8c3; }
+.run-actions { display: flex; gap: 4px; flex-wrap: wrap; }
+.run-actions button { font-size: 12px; padding: 3px 7px; min-height: 26px; }
+.blockly-panel, .scene-panel { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+.blockly-host { min-height: 0; height: auto; width: 100%; flex: 1; overflow: hidden; }
+.scene-host { min-height: 0; position: relative; flex: 1; overflow: hidden; }
+.scene-host canvas { width: 100%; height: 100%; display: block; }
+.scene-caption { padding: 6px 8px; font-size: 11px; color: #839aa8; border-top: 1px solid #354752; }
+.sim-tag { color: #a0bd9c; margin-left: 5px; font-size: 11px; }
+.view-blocks .workspace-grid { grid-template-columns: minmax(0, 1fr); }
+.view-blocks .scene-panel { display: none; }
+.view-scene .workspace-grid { grid-template-columns: 0 minmax(0, 1fr); gap: 0; }
+.view-scene .blockly-panel { visibility: hidden; border: 0; }
+.hardware-placeholder { padding: 20px; gap: 15px; }
+.monitor-sidebar { overflow: auto; min-height: 0; border-left: 1px solid #354752; background: #1b252d; padding: 8px; }
+.monitor-sidebar[hidden] { display: none; }
+.monitor-sidebar .section-heading { margin: -8px -8px 8px; }
+.emergency { width: 100%; border-color: #a96763; color: #eab8b2; background: #482c2c; font-weight: 600; padding: 8px; margin: 1px 0 8px; }
+.warning { color: #d3ab72; font-size: 12px; }
+details { border: 1px solid #364752; border-radius: 3px; margin-bottom: 6px; background: #1b252d; overflow: hidden; }
+summary { padding: 7px 8px; cursor: pointer; font-size: 12px; font-weight: 600; background: #25323b; color: #a4bdc9; user-select: none; }
+details > p { padding: 0 8px; }
+.telemetry-monitor { min-width: 0; }
+.position-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; padding: 3px 0; }
+.position-grid > div { background: #202c35; border: 1px solid #334651; border-radius: 3px; padding: 6px; }
+.position-grid small { display: block; font-size: 10px; color: #8fa4af; }
+.position-grid b { font-size: 15px; font-weight: 500; }
+.position-grid em { font-size: 10px; font-style: normal; }
+.sensor-grid { padding: 6px; display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+.sensor-grid > div { background: #202d36; border: 1px solid #344752; padding: 5px; border-radius: 3px; min-width: 0; }
+.sensor-grid span { font-size: 11px; color: #89a0ad; display: block; }
+.sensor-grid b { font-size: 12px; color: #c3d4dc; }
+.sensor-chart { height: 68px; width: 100%; display: block; padding: 4px; }
+.muted { color: #8ba1ae; font-size: 11px; }
+.telemetry-monitor canvas { width: calc(100% - 16px); margin: 8px; image-rendering: pixelated; }
+.monitor-sidebar pre { max-height: 240px; }
+.monitor-sidebar section { padding: 8px; border-radius: 3px !important; }
+.monitor-sidebar input { max-width: 100%; width: 100%; }
+.monitor-sidebar .panel { margin: 5px 0; }
+.monitor-sidebar .system-tools-panel { display: block; }
+.monitor-sidebar [style] { max-width: 100%; }
+.bottom-dock { flex: 0 0 auto; margin: 0; }
+.bottom-dock[open] { height: 170px; display: flex; flex-direction: column; }
+.dock-grid { display: grid; grid-template-columns: minmax(260px, 1fr) 170px 140px; gap: 6px; min-height: 0; padding: 5px; height: 132px; }
+.dock-grid > * { min-width: 0; min-height: 0; margin: 0; overflow: auto; }
+.program-output { display: flex; flex-direction: column; padding: 0; background: #121a20; }
+.program-output-title { padding: 4px 7px; color: #91aab6; font-size: 11px; }
+.program-output pre { flex: 1; min-height: 0; max-height: none; margin: 0; }
+.statusbar { grid-column: 1 / -1; background: #202c34; border-top: 1px solid #354752; color: #9fb6c1; padding: 3px 12px; font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.blocklyToolbox { background: #202a32 !important; color: #c8d5de !important; }
+.blocklyTreeLabel { font-family: "Microsoft YaHei", sans-serif !important; font-size: 12px !important; }
+.blocklyTreeRow { height: 29px !important; }
+.blocklyToolboxDiv { max-width: 140px; }
+.blocklySvg { background: #192229 !important; }
+@media (max-width: 1450px) {
+  .app-shell { grid-template-columns: 48px minmax(0, 1fr) 270px; }
+  .topbar { gap: 6px; }
+  .workspace-grid { grid-template-columns: minmax(300px, 1.2fr) minmax(240px, 1fr); }
+  .section-heading { padding: 5px 6px; }
+  .project-toolbar button { padding: 3px 6px; }
+  .project-toolbar input { width: 130px; }
+  .bottom-dock[open] { height: 140px; }
+  .dock-grid { height: 103px; grid-template-columns: minmax(200px, 1fr) 125px 110px; }
+}
+@media (max-width: 1100px) {
+  .app-shell { grid-template-columns: 44px minmax(0, 1fr) 230px; grid-template-rows: 80px minmax(0, 1fr) 25px; }
+  .topbar { flex-wrap: wrap; justify-content: flex-start; }
+  .brand { margin-right: 0; }
+  .workspace-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr 1fr; overflow: auto; }
+  .blockly-panel, .scene-panel { min-height: 230px; }
+  .view-blocks .workspace-grid, .view-scene .workspace-grid { grid-template-rows: 1fr; }
+  .view-scene .workspace-grid { grid-template-columns: 0 minmax(0, 1fr); }
+  .dock-grid { grid-template-columns: minmax(150px, 1fr) 80px 70px; }
+}

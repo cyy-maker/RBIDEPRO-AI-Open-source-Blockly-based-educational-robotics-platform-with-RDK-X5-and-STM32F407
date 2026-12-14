@@ -1,0 +1,30 @@
+/** Run: node tests/v103-feed.mjs (no browser, no backend). */
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+const ts = require('typescript');
+const text = readFileSync(new URL('../src/services/robotFeed.ts', import.meta.url), 'utf8');
+const js = ts.transpileModule(text, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext } }).outputText;
+const { RobotFeed, normalizeTelemetry } = await import('data:text/javascript;charset=utf-8,' + encodeURIComponent(js));
+const frame = (epoch, x, stamp) => ({ robot_id: 'robot_sim_01', source: 'simulation',
+  reset_epoch: epoch, sim_instance: 'instance-1', program_state: 'stopped', timestamp: stamp, x });
+const t0 = '2026-10-21T00:00:00.000Z';
+const t1 = '2026-10-21T00:00:01.000Z';
+const t2 = '2026-10-21T00:00:02.000Z';
+const old = frame(0, .6, t0);
+const reset = frame(1, 0, t1);
+assert.strictEqual(normalizeTelemetry(reset, frame(0, 1, t2)), reset, 'old epoch must not win even with newer timestamp');
+assert.strictEqual(normalizeTelemetry(reset, frame(1, .4, t0)), reset, 'old timestamp same epoch must not win');
+assert.equal(normalizeTelemetry(reset, frame(1, .15, t2)).x, .15, 'new motion is allowed');
+assert.equal(normalizeTelemetry(reset, {...frame(0, 0, t2), sim_instance: 'instance-2'}).reset_epoch, 0, 'backend restart is accepted');
+assert.strictEqual(normalizeTelemetry(reset, {...frame(2, 2, t0), sim_instance: 'instance-2'}), reset, 'old server frame is rejected');
+const feed = new RobotFeed();
+let notifications = 0;
+feed.subscribe(() => notifications++);
+feed.adoptResetSnapshot(reset);
+assert.equal(feed.getSnapshot().x, 0);
+assert.equal(notifications, 1);
+assert.throws(() => feed.adoptResetSnapshot(frame(0, 7, t2)), /版本倒退/);
+assert.throws(() => feed.adoptResetSnapshot({ ...reset, reset_epoch: undefined }), /V10.3/);
+console.log('V103_FEED_RESET_FENCE=PASS');
